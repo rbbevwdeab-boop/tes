@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+ <head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fe-cdn.zepp.com">
+  <link href="fe-cdn.zepp.com" rel="stylesheet">
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no,width=device-width,height=device-height,viewport-fit=cover">
+  <title>Rolling 300s - Offline View</title>
+
+  <script>
+    // DATA JSON ANDA
+    const OFFLINE_DATA = {
+        "code": 1,
+        "message": "success",
+        "data": {
+            "username": "Alid Abdul",
+            "avatar": "https://zepp-public-us3-1311088246.cos.na-ashburn.myqcloud.com/com.xiaomi.hm.health/3025737678/1592375856178_bracelet_icon_1592375839087.jpg?thumb=1&w=320&h=320",
+            "shareUrl": "https://img-cdn.zepp.com/20230911/outdoor.png",
+            "title": "Rolling 300s",
+            "description": "Interval 8.9km",
+            "trainingIntervals": {
+                "type": "PARENT",
+                "children": [
+                    { "type": "NODE", "trainingInterval": { "intervalType": "0", "intervalUnit": "0", "intervalUnitValue": "2500", "alertRule": "1", "alertRuleDetail": "435-480", "lengthUnit": 0, "actionType": 0, "actionName": "", "selfWeightType": 0, "mainPositions": [], "subPositions": [] } },
+                    { "type": "CIRCLE", "children": [
+                            { "type": "NODE", "trainingInterval": { "intervalType": "1", "intervalUnit": "0", "intervalUnitValue": "300", "alertRule": "1", "alertRuleDetail": "375-380", "lengthUnit": 0, "actionType": 0, "actionName": "", "selfWeightType": 0, "mainPositions": [], "subPositions": [] } },
+                            { "type": "NODE", "trainingInterval": { "intervalType": "1", "intervalUnit": "0", "intervalUnitValue": "300", "alertRule": "1", "alertRuleDetail": "425-450", "lengthUnit": 0, "actionType": 0, "actionName": "", "selfWeightType": 0, "mainPositions": [], "subPositions": [] } }
+                        ], "circleTimes": 7 },
+                    { "type": "NODE", "trainingInterval": { "intervalType": "2", "intervalUnit": "1", "intervalUnitValue": "90", "alertRule": "0", "alertRuleDetail": "0", "lengthUnit": 0, "actionType": 0, "actionName": "", "selfWeightType": 0, "mainPositions": [], "subPositions": [] } },
+                    { "type": "NODE", "trainingInterval": { "intervalType": "4", "intervalUnit": "0", "intervalUnitValue": "2200", "alertRule": "0", "alertRuleDetail": "0", "lengthUnit": 0, "actionType": 0, "actionName": "", "selfWeightType": 0, "mainPositions": [], "subPositions": [] } }
+                ],
+                "templateType": "0"
+            },
+            "appName": "com.xiaomi.hm.health",
+            "createdAt": 1756973442711,
+            "updatedAt": 1756973442711,
+            "status": "AVAILABLE",
+            "trainingTypeId": 1,
+            "trainingTypeName": "Outdoor Run"
+        }
+    };
+
+    // Mencegat Fetch agar tidak mengambil data dari internet
+    const originalFetch = window.fetch;
+    window.fetch = function(url) {
+        if (url.includes('myqcloud.com') || url.includes('zepp.com')) {
+            console.log("Offline Mode: Menggunakan data lokal.");
+            return Promise.resolve(new Response(JSON.stringify(OFFLINE_DATA), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' }
+            }));
+        }
+        return originalFetch.apply(this, arguments);
+    };
+  </script>
+
+  <script defer src="fe-cdn.zepp.com"></script>
+  <script src="fe-cdn.zepp.com"></script>
+  <script src="fe-cdn.zepp.com"></script>
+ </head>
+ <body>
+  <div id="root"></div>
+  <!-- Skrip Utama Zepp untuk Rendering -->
+  <script src="fe-cdn.zepp.com"></script>
+  <script src="fe-cdn.zepp.com"></script>
+ </body>
+</html>
